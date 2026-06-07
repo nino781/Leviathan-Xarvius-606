@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVIATHAN STORE | PREMIUM SERVICES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        utama: '#0a0f14',
+                        aksen: '#ff2244',
+                        emas: '#ffcc00',
+                        hijau_damai: '#4ade80',
+                        biru_langit: '#3b82f6',
+                        abu: '#1e293b',
+                        abu_muda: '#334155',
+                        tiktok: '#ff0050',
+                        hijau_daun: '#23703b',
+                        coklat_kayu: '#5c3a21',
+                        abu_gunung: '#475569',
+                        abu_jauh: '#64748b',
+                    },
+                    fontFamily: {
+                        levi: ['Orbitron', 'sans-serif'],
+                        roboto: ['Roboto', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'mewah': '0 0 30px rgba(255, 34, 68, 0.4), 0 0 60px rgba(255, 204, 0, 0.2)',
+                        'emas': '0 0 25px rgba(255, 204, 0, 0.5)',
+                        'damai': '0 0 40px rgba(74, 222, 128, 0.2)',
+                        'tiktok_glow': '0 0 20px rgba(255, 0, 80, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .teks_bayangan { text-shadow: 0 0 10px #ff2244, 0 0 20px #ff2244; }
+            .teks_emas { text-shadow: 0 0 8px #ffcc00; }
+            .teks_damai { text-shadow: 0 0 10px #4ade80; }
+            .batas_mewah { box-shadow: inset 0 0 0 2px #ff2244; }
+            .animasi_berkedip { animation: kedip 2s infinite; }
+            .animasi_naik { animation: naik 0.8s ease-out; }
+            
+            @keyframes kedip {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.6; }
+            }
+            @keyframes naik {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .latar_kaca { backdrop-filter: blur(12px); background: rgba(30, 41, 59, 0.6); }
+        }
+    </style>
+</head>
+<body class="bg-utama text-white font-roboto min-h-screen overflow-x-hidden">
+
+    <!-- ==============================================
+         LAYAR LOADING: GANTI PAKE VIDEO LU
+         ============================================== -->
+    <div id="layarLoading" class="fixed inset-0 z-[9999] overflow-hidden flex items-center justify-center">
+        
+        <!-- VIDEO PENGGANTI ANIMASI LAMA -->
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+            <source src="https://files.catbox.moe/jjwzte.mp4" type="video/mp4">
+            Browser lu gak dukung video, goblok.
+        </video>
+
+        <!-- TULISAN LOADING DI ATAS VIDEO -->
+        <div class="relative z-10 text-center px-6 bg-black/30 p-8 rounded-2xl latar_kaca">
+            <h2 class="text-[clamp(2.5rem,6vw,4rem)] font-levi font-black text-white teks_damai mb-4 drop-shadow-2xl">LEVIATHAN</h2>
+            <p class="text-gray-100 text-lg mb-8 drop-shadow-lg">Memuat Sistem...</p>
+            
+            <!-- GARIS PROGRES -->
+            <div class="w-[320px] h-3 bg-white/30 rounded-full overflow-hidden mx-auto shadow-lg">
+                <div id="barMuat" class="h-full bg-gradient-to-r from-hijau_damai to-sky-400 rounded-full shadow-[0_0_10px_#4ade80]" style="width: 100%; transition: width 4s ease-out;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==============================================
+         KONTEN UTAMA TOKO
+         ============================================== -->
+    <div id="kontenUtama" class="hidden relative z-10 container mx-auto px-4 py-10">
+
+        <!-- HEADER / BANNER UTAMA -->
+        <header class="text-center mb-20 animasi_naik">
+            <div class="inline-block relative">
+                <h1 class="text-[clamp(3rem,7vw,5.5rem)] font-levi font-black text-aksen teks_bayangan tracking-wider">
+                    LEVIATHAN <span class="text-emas teks_emas">STORE</span>
+                </h1>
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-3/4 h-1.5 bg-gradient-to-r from-transparent via-aksen to-transparent rounded-full"></div>
+            </div>
+            <p class="text-gray-400 text-lg mt-5 max-w-3xl mx-auto">
+                PENYEDIA LAYANAN SOSMED & AKUN TERPERCAYA | KUALITAS PREMIUM & GARANSI 100% AMAN | DIKUASAI OLEH SISTEM C++
+            </p>
+            <span class="inline-block mt-4 px-7 py-2 bg-hijau_damai/20 text-hijau_damai rounded-full text-sm font-semibold animasi_berkedip">
+                <i class="fa fa-check-circle mr-2"></i> STATUS: BUKA 24 JAM NONSTOP
+            </span>
+        </header>
+
+        <!-- KATEGORI LAYANAN -->
+        <main class="space-y-24">
+
+            <!-- KATEGORI 1: PERLINDUNGAN / BAND -->
+            <section class="animasi_naik" style="animation-delay: 0.3s">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="w-12 h-12 rounded-xl bg-aksen/20 latar_kaca flex items-center justify-center text-aksen text-2xl">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-4xl font-levi font-bold text-white">PAKET PERLINDUNGAN & AKSES</h2>
+                    <div class="flex-1 h-[2px] bg-gradient-to-r from-aksen/60 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    
+                    <!-- KARD: BAND WHATSAPP -->
+                    <div class="group latar_kaca rounded-2xl p-7 border border-abu_muda hover:border-aksen transition-all duration-500 hover:shadow-mewah hover:-translate-y-3">
+                        <div class="flex justify-between items-start mb-5">
+                            <h3 class="font-levi font-bold text-2xl text-white">BAND WHATSAPP</h3>
+                            <span class="px-4 py-1.5 bg-hijau_damai/20 text-hijau_damai text-sm rounded-lg font-semibold">TERLARIS</span>
+                        </div>
+                        <p class="text-gray-300 text-base mb-5">Amankan akun WA tingkat tertinggi, Anti Lapor, Anti Hilang, Anti Hacker, Awet Seumur Hidup.</p>
+                        <div class="text-center my-5">
+                            <span class="text-4xl font-bold text-emas teks_emas">RP 20.000</span>
+                        </div>
+                        <button onclick="bukaModal('BAND WHATSAPP', 20000)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aksen to-[#cc001b] hover:from-[#cc001b] hover:to-aksen text-white font-bold text-lg transition-all transform active:scale-95">
+                            BELI SEKARANG
+                        </button>
+                    </div>
+
+                    <!-- KARD: BAND TELEGRAM -->
+                    <div class="group latar_kaca rounded-2xl p-7 border border-abu_muda hover:border-aksen transition-all duration-500 hover:shadow-mewah hover:-translate-y-3">
+                        <div class="flex justify-between items-start mb-5">
+                            <h3 class="font-levi font-bold text-2xl text-white">BAND TELEGRAM</h3>
+                            <span class="px-4 py-1.5 bg-biru_langit/20 text-biru_langit text-sm rounded-lg font-semibold">AMAN</span>
+                        </div>
+                        <p class="text-gray-300 text-base mb-5">Perlindungan akun Telegram Kelas Militer, Anti Limit, Anti Banned, Sistem Enkripsi Ganda.</p>
+                        <div class="text-center my-5">
+                            <span class="text-4xl font-bold text-emas teks_emas">RP 10.000</span>
+                        </div>
+                        <button onclick="bukaModal('BAND TELEGRAM', 10000)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aksen to-[#cc001b] hover:from-[#cc001b] hover:to-aksen text-white font-bold text-lg transition-all transform active:scale-95">
+                            BELI SEKARANG
+                        </button>
+                    </div>
+
+                    <!-- KARD: PLANGGAR IN LIVE -->
+                    <div class="group latar_kaca rounded-2xl p-7 border border-abu_muda hover:border-aksen transition-all duration-500 hover:shadow-mewah hover:-translate-y-3">
+                        <div class="flex justify-between items-start mb-5">
+                            <h3 class="font-levi font-bold text-2xl text-white">PLANGGAR IN LIVE</h3>
+                            <span class="px-4 py-1.5 bg-purple-500/20 text-purple-400 text-sm rounded-lg font-semibold">VIP</span>
+                        </div>
+                        <p class="text-gray-300 text-base mb-5">Tembus sistem pembatasan! Masuk ke Live / Obrolan siapa saja tanpa berteman, Anti Blokir, Akses Bebas.</p>
+                        <div class="text-center my-5">
+                            <span class="text-4xl font-bold text-emas teks_emas">RP 20.000</span>
+                        </div>
+                        <button onclick="bukaModal('PLANGGAR IN LIVE', 20000)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-aksen to-[#cc001b] hover:from-[#cc001b] hover:to-aksen text-white font-bold text-lg transition-all transform active:scale-95">
+                            BELI SEKARANG
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- KATEGORI 2: SUNTIK ALL SOSMED -->
+            <section class="animasi_naik" style="animation-delay: 0.5s">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="w-12 h-12 rounded-xl bg-emas/20 latar_kaca flex items-center justify-center text-emas text-2xl">
+                        <i class="fa fa-rocket"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-4xl font-levi font-bold text-white">SUNTIK ALL SOSMED</h2>
+                    <div class="flex-1 h-[2px] bg-gradient-to-r from-emas/60 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="group latar_kaca rounded-xl p-6 border border-abu_muda hover:border-emas transition-all duration-300 hover:shadow-emas hover:-translate-y-2">
+                        <h3 class="font-bold text-xl mb-2 text-blue-500">FACEBOOK</h3>
+                        <p class="text-gray-300 text-sm mb-4">Follower, Like, Share, Komen, Pesan Masuk, Ganti Nama</p>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-emas">MULAI 15K</span>
+                        </div>
+                        <button onclick="bukaModal('SUNTIK FACEBOOK', 15000)" class="w-full py-2.5 rounded-lg bg-emas/10 hover:bg-emas/20 text-emas font-semibold border border-emas/30 transition-all">
+                            PILIH LAYANAN
+                        </button>
+                    </div>
+
+                    <div class="group latar_kaca rounded-xl p-6 border border-abu_muda hover:border-emas transition-all duration-300 hover:shadow-emas hover:-translate-y-2">
+                        <h3 class="font-bold text-xl mb-2 text-pink-500">INSTAGRAM</h3>
+                        <p class="text-gray-300 text-sm mb-4">Follower Aktif, Like Postingan, Views Story, Komentar Custom</p>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-emas">MULAI 18K</span>
+                        </div>
+                        <button onclick="bukaModal('SUNTIK INSTAGRAM', 18000)" class="w-full py-2.5 rounded-lg bg-emas/10 hover:bg-emas/20 text-emas font-semibold border border-emas/30 transition-all">
+                            PILIH LAYANAN
+                        </button>
+                    </div>
+
+                    <div class="group latar_kaca rounded-xl p-6 border border-abu_muda hover:border-emas transition-all duration-300 hover:shadow-emas hover:-translate-y-2">
+                        <h3 class="font-bold text-xl mb-2 text-tiktok">TIKTOK</h3>
+                        <p class="text-gray-300 text-sm mb-4">Follower Real, Like Video, Views Tinggi, Share, Downloader</p>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-emas">MULAI 25K</span>
+                        </div>
+                        <button onclick="bukaModal('SUNTIK TIKTOK', 25000)" class="w-full py-2.5 rounded-lg bg-emas/10 hover:bg-emas/20 text-emas font-semibold border border-emas/30 transition-all">
+                            PILIH LAYANAN
+                        </button>
+                    </div>
+
+                    <div class="group latar_kaca rounded-xl p-6 border border-abu_muda hover:border-emas transition-all duration-300 hover:shadow-emas hover:-translate-y-2">
+                        <h3 class="font-bold text-xl mb-2 text-sky-400">TWITTER / X</h3>
+                        <p class="text-gray-300 text-sm mb-4">Follower, Like, Retweet, Bookmark, Polling, Verifikasi</p>
+                        <div class="text-center mb-4">
+                            <span class="text-2xl font-bold text-emas">MULAI 12K</span>
+                        </div>
+                        <button onclick="bukaModal('SUNTIK TWITTER/X', 12000)" class="w-full py-2.5 rounded-lg bg-emas/10 hover:bg-emas/20 text-emas font-semibold border border-emas/30 transition-all">
+                            PILIH LAYANAN
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- KATEGORI 3: NOKOS / AKUN JADI -->
+            <section class="animasi_naik" style="animation-delay: 0.7s">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="w-12 h-12 rounded-xl bg-hijau_damai/20 latar_kaca flex items-center justify-center text-hijau_damai text-2xl">
+                        <i class="fa fa-user-secret"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-4xl font-levi font-bold text-white">NOKOS & AKUN SIAP PAKAI</h2>
+                    <div class="flex-1 h-[2px] bg-gradient-to-r from-hijau_damai/60 to-transparent"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 max-w-2xl mx-auto">
+                    
+                    <div class="group latar_kaca rounded-2xl p-7 border border-abu_muda hover:border-hijau_damai transition-all duration-300 hover:shadow-damai hover:-translate-y-2">
+                        <div class="flex items-center gap-5">
+                            <i class="fa fa-whatsapp text-5xl text-hijau_damai"></i>
+                            <div>
+                                <h3 class="font-bold text-2xl">NOKOS WHATSAPP</h3>
+                                <p class="text-gray-300 text-sm mt-1">Nomor Kosong Umur Tua/Muda, Anti Limit, Siap Verif</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-hijau_damai">MULAI 15K</span>
+                            <button onclick="bukaModal('NOKOS WHATSAPP', 15000)" class="px-6 py-2.5 bg-hijau_damai/20 hover:bg-hijau_damai/30 text-hijau_damai rounded-lg font-semibold transition-all">
+                                BELI SEKARANG
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="group latar_kaca rounded-2xl p-7 border border-abu_muda hover:border-hijau_damai transition-all duration-300 hover:shadow-damai hover:-translate-y-2">
+                        <div class="flex items-center gap-5">
+                            <i class="fa fa-telegram text-5xl text-sky-400"></i>
+                            <div>
+                                <h3 class="font-bold text-2xl">NOKOS TELEGRAM</h3>
+                                <p class="text-gray-300 text-sm mt-1">Akun Terdaftar Resmi, Umur Panjang, Garansi Aktif Selamanya</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 flex justify-between items-center">
+                            <span class="text-2xl font-bold text-hijau_damai">MULAI 10K</span>
+                            <button onclick="bukaModal('NOKOS TELEGRAM', 10000)" class="px-6 py-2.5 bg-hijau_damai/20 hover:bg-hijau_damai/30 text-hijau_damai rounded-lg font-semibold transition-all">
+                                BELI SEKARANG
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER: LOGO TIKTOK LANGSUNG KE AKUN LU -->
+        <footer class="mt-24 pt-12 border-t border-abu_muda/50 text-center animasi_naik" style="animation-delay: 0.9s">
+            <p class="text-gray-400 text-lg mb-5">Hubungi & Pemesanan Resmi Hanya Melalui</p>
+            
+            <!-- LOGO TIKTOK BISA DIKLIK -->
+            <a href="https://www.tiktok.com/@leviathan_reals" target="_blank" class="inline-block group">
+                <div class="w-28 h-28 rounded-2xl bg-black/40 latar_kaca border-2 border-tiktok flex items-center justify-center mx-auto mb-4 transition-all duration-300 group-hover:scale-110 group-hover:shadow-tiktok_glow">
+                    <i class="fa fa-tiktok text-6xl text-white group-hover:text-tiktok transition-colors"></i>
+                </div>
+                <span class="text-xl font-bold text-white group-hover:text-tiktok transition-colors tracking-wider">@leviathan_reals</span>
+            </a>
+
+            <p class="mt-8 text-gray-500 text-sm">© 2026 LEVIATHAN CORP. • SISTEM DIKUASAI OLEH C++ • SEMUA HAK DILINDUNGI UNDANG-UNDANG</p>
+            <p class="text-gray-600 text-xs mt-2">Dibuat untuk kalangan elit • Server terenkripsi tingkat militer</p>
+        </footer>
+
+    </div>
+
+    <!-- ==============================================
+         MODAL POP UP PEMBELIAN
+         ============================================== -->
+    <div id="modalBeli" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md hidden">
+        <div class="latar_kaca border border-aksen rounded-2xl w-[90%] max-w-md p-8 shadow-mewah transform scale-95 transition-all" id="isiModal">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-levi font-bold text-aksen" id="judulProduk"></h3>
+                <button onclick="tutupModal()" class="text-gray-400 hover:text-white text-3xl transition-colors">&times;</button>
+            </div>
+            
+            <div class="mb-6">
+                <p class="text-gray-200 mb-3">Harga: <span id="hargaProduk" class="text-emas font-bold text-2xl"></span></p>
+                <label class="text-sm text-gray-400">Keterangan / Catatan Tambahan:</label>
+                <textarea class="w-full mt-2.5 p-4 bg-utama/50 border border-abu_muda rounded-lg focus:border-aksen outline-none transition-all" rows="4" placeholder="Contoh: Mau umur tua, suntik 10.000 follower, kualitas tertinggi..."></textarea>
+             </div>
+             <div class="bg-hijau_damai/10 border border-hijau_damai/30 rounded-lg p-4 mb-6">
+                 <p class="text-hijau_damai text-sm text-center"><i class="fa fa-cog fa-spin mr-2"></i> SISTEM C++ SEDANG MEMPROSES DATA ANDA SECARA AMAN</p>
+             </div>
+             <button onclick="kirimPesanan()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-hijau_damai to-green-600 hover:from-green-600 hover:to-hijau_damai text-white font-bold text-lg transition-all transform active:scale-95">
+                 KIRIM PESANAN KE SISTEM
+             </button>
+             </div>
+             </div>
+     <!-- ==============================================
+          JAVASCRIPT
+          ============================================== -->
+     <script>
+         // TAMPIL KONTEN SETELAH SELESAI LOADING
+         window.addEventListener('load', () => {
+             setTimeout(() => {
+                 document.getElementById('layarLoading').style.opacity = '0';
+                 document.getElementById('layarLoading').style.transition = 'opacity 2.5s ease';
+                 setTimeout(() => {
+                     document.getElementById('layarLoading').style.display = 'none';
+                     document.getElementById('kontenUtama').classList.remove('hidden');
+                 }, 2500);
+             }, 4000);
+         });
+         let namaProdukGlobal = "";
+         let hargaGlobal = 0;
+         // BUKA MODAL
+         function bukaModal(nama, harga) {
+             namaProdukGlobal = nama;
+             hargaGlobal = harga;
+             document.getElementById('judulProduk').innerText = nama;
+             document.getElementById('hargaProduk').innerText = "RP " + harga.toLocaleString('id-ID');
+             document.getElementById('modalBeli').classList.remove('hidden');
+             document.body.style.overflow = 'hidden';
+         }
+         // TUTUP MODAL
+         function tutupModal() {
+             document.getElementById('modalBeli').classList.add('hidden');
+             document.body.style.overflow = 'auto';
+         }
+         // KIRIM PESANAN
+         function kirimPesanan() {
+             const tombol = event.target;
+             const catatan = document.querySelector('#isiModal textarea').value;
+             tombol.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> MENGENKRIPSI DATA...';
+             tombol.disabled = true;
+             setTimeout(() => {
+                 alert(`✅ PESANAN BERHASIL DIKIRIM KE SERVER LEVIATHAN!\n\n📦 Barang: ${namaProdukGlobal}\n💳 Total: RP ${hargaGlobal.toLocaleString('id-ID')}\n📝 Catatan: ${catatan || "Tanpa catatan"}\n\n📱 Konfirmasi pembayaran & pengambilan barang hanya melalui akun TikTok resmi:\n👉 @leviathan_reals`);
+                 tutupModal();
+tombol.innerHTML = 'KIRIM PESANAN KE SISTEM';
+                 tombol.disabled = false;
+             }, 3000);
+         }
+         // TUTUP MODAL KALAU KLIK LUAR
+         document.getElementById('modalBeli').addEventListener('click', function(e) {
+             if (e.target === this) tutupModal();
+         });
+     </script>
+ </body>
+ </html>
